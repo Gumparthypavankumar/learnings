@@ -6,3 +6,9 @@ ai_engineering.egg-info
 settings.ini
 .env
 .env-*
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]    # catches .pyc, .pyo, .pyd
+*$py.class   # Jython compiled classes
+
