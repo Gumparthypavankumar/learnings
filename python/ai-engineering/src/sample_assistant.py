@@ -4,6 +4,7 @@ from config.settings import settings
 from openai import OpenAI
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.info(f"settings: {str(settings)}")
 
 def main():
@@ -12,17 +13,24 @@ def main():
         api_key=settings.provider_api_key
     )
 
-    response = client.chat.completions.create(
-        model=settings.provider_model,
-        messages=[
-            {
-                "role": "user",
-                "content": "Hello World!"
-            }
-        ]
-    )
+    while True:
 
-    logging.info(f"response: {response.choices[0].message.content}")
+        user_input = input("\nMe: ")
+
+        if user_input.lower() in ["exit", "quit"]:
+            break
+
+        response = client.chat.completions.create(
+            model=settings.provider_model,
+            messages=[
+                {
+                    "role": "user",
+                    "content": user_input
+                }
+            ]
+        )
+
+        print(f"Assistant: {response.choices[0].message.content}")
 
 
 if __name__ == "__main__":
