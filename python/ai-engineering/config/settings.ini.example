@@ -1,0 +1,7 @@
+[ai_provider]
+host = http://127.0.0.1:11434/v1
+model = qwen3:4b
+api_key = dummy-key
+
+[app]
+debug = true

@@ -6,9 +6,21 @@ USER=$(whoami) || exit 1
 echo "$USER"
 
 if [ ! `command -v brew` ]; then
-  echo "Please install brew"
-  exit 1
+  echo "Installing brew"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+  # Configure Homebrew PATH
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+    else
+        echo "Homebrew installation failed or brew was not found."
+        exit 1
+    fi
 fi
+
+echo "Homebrew: $(brew --version | head -n 1)"
 
 ## Installing Binaries
 if [ ! `command -v ollama` ]; then
@@ -27,6 +39,4 @@ until ollama list >/dev/null 2>&1; do
   sleep 3
 done
 
-nohup ollama pull qwen3:4b > "/$TMPDIR/ollama-qwen3-download.log" 2>&1 &
-
-exit 0
+nohup ollama pull qwen3:4b > "/$TMPDIR/ollama-qwen3-download.log" 2>&1&

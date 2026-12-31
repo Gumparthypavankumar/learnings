@@ -1,0 +1,8 @@
+build
+dist
+.venv
+.idea
+ai_engineering.egg-info
+settings.ini
+.env
+.env-*

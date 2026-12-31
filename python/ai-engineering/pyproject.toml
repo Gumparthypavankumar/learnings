@@ -2,6 +2,13 @@
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+packages = ["config"]
+py-modules = []
+
+[tool.setuptools.package-dir]
+"" = "."
+
 [project]
 name = "ai-engineering"
 version = "0.1.0"
@@ -11,4 +18,4 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [ "config", "openai" ]
