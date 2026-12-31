@@ -7,7 +7,22 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.info(f"settings: {str(settings)}")
 
-messages: list[dict[str, str]] = []
+""" 
+    A Good Prompt should follow:
+    1. Role
+    2. Constraint
+    3. Context
+    4. Task
+    5. Examples
+    6. Format
+"""
+messages: list[dict[str, str]] = [
+    {
+        "role": "system",
+        "content": "Act like a researcher. While generating responses ensure you stay humble, polite and follow a natural tone that makes conversation free flowing providing a new learning opportunity to the user. Ensure the response is constrained to no more than 30 words"
+    }
+]
+
 
 def main():
     client = OpenAI(
