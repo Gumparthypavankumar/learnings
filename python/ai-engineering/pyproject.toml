@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-engineering"
+version = "0.1.0"
+description = "A project to help build practical understandings of AI engineering"
+authors = [
+  { name = "PavanKumar[pk]", email = "no-reply@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
