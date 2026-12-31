@@ -7,6 +7,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.info(f"settings: {str(settings)}")
 
+messages: list[dict[str, str]] = []
+
 def main():
     client = OpenAI(
         base_url=settings.provider_url,
@@ -20,15 +22,14 @@ def main():
         if user_input.lower() in ["exit", "quit"]:
             break
 
+        messages.append({"role": "user", "content": user_input})
+
         response = client.chat.completions.create(
             model=settings.provider_model,
-            messages=[
-                {
-                    "role": "user",
-                    "content": user_input
-                }
-            ]
+            messages=messages
         )
+
+        messages.append({"role": "assistant", "content": response.choices[0].message.content})
 
         print(f"Assistant: {response.choices[0].message.content}")
 
