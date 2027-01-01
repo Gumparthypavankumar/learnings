@@ -1,7 +1,9 @@
 import logging
+import json
 
 from config.settings import settings
 from openai import OpenAI
+from src.tools import TOOLS, NAME_TO_CALL
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logging.getLogger("httpx2").setLevel(logging.WARNING)
@@ -31,7 +33,6 @@ def main():
     )
 
     while True:
-
         user_input = input("\nMe: ")
 
         if user_input.lower() in ["exit", "quit"]:
@@ -41,10 +42,35 @@ def main():
 
         response = client.chat.completions.create(
             model=settings.provider_model,
-            messages=messages
+            messages=messages,
+            tools=TOOLS
         )
 
-        messages.append({"role": "assistant", "content": response.choices[0].message.content})
+        msg = response.choices[0].message
+
+        if msg.tool_calls:
+            messages.append(msg)
+
+            for tool_call in msg.tool_calls:
+                func_name = tool_call.function.name
+                func_args = json.loads(tool_call.function.arguments or {})
+
+                result = NAME_TO_CALL[func_name](**func_args)
+
+                messages.append({
+                    "role": "tool",
+                    "tool_id": tool_call.id,
+                    "content": str(result)
+                })
+
+            response = client.chat.completions.create(
+                model=settings.provider_model,
+                messages=messages,
+                tools=TOOLS
+            )
+            msg = response.choices[0].message
+
+        messages.append({"role": "assistant", "content": msg.content})
 
         print(f"Assistant: {response.choices[0].message.content}")
 
