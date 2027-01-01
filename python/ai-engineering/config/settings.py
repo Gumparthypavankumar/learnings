@@ -22,6 +22,9 @@ class Settings:
     provider_model: str = cp["ai_provider"]["model"]
     provider_api_key: str = cp["ai_provider"]["api_key"]
 
+    # Weather API
+    weather_api_host = cp["weather_tool"]["host"]
+
     def __str__(self) -> str:
         return f"url: {self.provider_url}, model: {self.provider_model}"
 

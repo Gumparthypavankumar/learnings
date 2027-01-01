@@ -1,12 +1,11 @@
-import logging
 import json
 
-from config.settings import settings
 from openai import OpenAI
+
+from config.settings import settings
+from src.log import logging
 from src.tools import TOOLS, NAME_TO_CALL
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.info(f"settings: {str(settings)}")
 
 """ 
@@ -26,7 +25,7 @@ messages: list[dict[str, str]] = [
 ]
 
 
-def main():
+def main() -> None:
     client = OpenAI(
         base_url=settings.provider_url,
         api_key=settings.provider_api_key
@@ -72,7 +71,7 @@ def main():
 
         messages.append({"role": "assistant", "content": msg.content})
 
-        print(f"Assistant: {response.choices[0].message.content}")
+        print(f"Assistant: {msg.content}")
 
 
 if __name__ == "__main__":
